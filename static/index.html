@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Central de Jogos Online</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+</head>
+<body>
+
+    <div id="ecra-entrada" class="cartao">
+        <h1>Jogos Multiplayer</h1>
+        <p>Escreve um código para criar ou entrar numa sala com um amigo:</p>
+        <input type="text" id="codigo-sala" placeholder="Ex: SALA1" maxlength="10">
+        <button id="btn-entrar">Entrar na Sala</button>
+    </div>
+
+    <div id="ecra-jogo" class="cartao escondido">
+        <div class="cabecalho">
+            <span id="info-sala">Sala: ---</span>
+            <span id="info-jogador">Tu és: ---</span>
+        </div>
+
+        <div class="seletor-jogos">
+            <label for="escolher-jogo">Jogo:</label>
+            <select id="escolher-jogo">
+                <option value="galo">Jogo do Galo</option>
+                <option value="ppt">Pedra, Papel ou Tesoura</option>
+            </select>
+            <button id="btn-reiniciar">Reiniciar</button>
+        </div>
+
+        <h3 id="status-jogo">A aguardar o segundo jogador...</h3>
+
+        <div id="area-galo" class="tabuleiro-galo">
+            <div class="casa" data-pos="0"></div>
+            <div class="casa" data-pos="1"></div>
+            <div class="casa" data-pos="2"></div>
+            <div class="casa" data-pos="3"></div>
+            <div class="casa" data-pos="4"></div>
+            <div class="casa" data-pos="5"></div>
+            <div class="casa" data-pos="6"></div>
+            <div class="casa" data-pos="7"></div>
+            <div class="casa" data-pos="8"></div>
+        </div>
+
+        <div id="area-ppt" class="area-ppt escondido">
+            <div class="botoes-ppt">
+                <button class="btn-ppt" data-escolha="pedra">🪨 Pedra</button>
+                <button class="btn-ppt" data-escolha="papel">📄 Papel</button>
+                <button class="btn-ppt" data-escolha="tesoura">✂️ Tesoura</button>
+            </div>
+            <p id="detalhes-ppt"></p>
+        </div>
+    </div>
+
+</body>
+</html>

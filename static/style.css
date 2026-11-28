@@ -1,0 +1,105 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: #181a1e;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.cartao {
+    background-color: #22252a;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    text-align: center;
+    width: 340px;
+}
+
+.escondido {
+    display: none !important;
+}
+
+input, select, button {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    margin: 5px 0;
+}
+
+input {
+    width: 80%;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+button {
+    background-color: #30d158;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: #abb2bf;
+    margin-bottom: 15px;
+}
+
+.seletor-jogos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+#btn-reiniciar {
+    background-color: #ff9f0a;
+}
+
+.tabuleiro-galo {
+    display: grid;
+    grid-template-columns: repeat(3, 90px);
+    gap: 8px;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.casa {
+    width: 90px;
+    height: 90px;
+    background-color: #343942;
+    border-radius: 10px;
+    font-size: 42px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.casa:hover {
+    background-color: #454b57;
+}
+
+.botoes-ppt {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.btn-ppt {
+    background-color: #343942;
+    padding: 15px;
+}
