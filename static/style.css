@@ -1,105 +1,297 @@
 body {
-    font-family: 'Segoe UI', Arial, sans-serif;
-    background-color: #181a1e;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: radial-gradient(circle at top, #23272e, #121417);
     color: white;
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     margin: 0;
+    padding: 15px;
+    box-sizing: border-box;
 }
 
 .cartao {
     background-color: #22252a;
     padding: 25px;
-    border-radius: 14px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
     text-align: center;
-    width: 340px;
+    width: 100%;
+    max-width: 380px;
+}
+
+.cartao-largo {
+    max-width: 440px;
 }
 
 .escondido {
     display: none !important;
 }
 
+.label-pequena {
+    display: block;
+    font-size: 14px;
+    color: #abb2bf;
+    margin-bottom: 8px;
+}
+
+.seletor-avatar {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.avatar-opcao {
+    font-size: 28px;
+    padding: 8px;
+    background-color: #343942;
+    border-radius: 12px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+}
+
+.avatar-opcao:hover {
+    transform: scale(1.1);
+}
+
+.avatar-opcao.selecionado {
+    border-color: #30d158;
+    background-color: #3d4450;
+}
+
 input, select, button {
-    padding: 10px;
-    font-size: 16px;
-    border-radius: 8px;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 10px;
     border: none;
-    margin: 5px 0;
+    margin: 6px 0;
 }
 
 input {
-    width: 80%;
+    width: 85%;
+    background-color: #181a1e;
+    color: white;
     text-align: center;
+    border: 1px solid #3c424d;
+}
+
+#codigo-sala, #input-palavra-forca {
     text-transform: uppercase;
 }
 
-button {
+.btn-principal {
     background-color: #30d158;
-    color: white;
+    color: #121417;
     font-weight: bold;
+    width: 90%;
     cursor: pointer;
-    transition: opacity 0.2s;
+    transition: transform 0.1s, opacity 0.2s;
 }
 
-button:hover {
+.btn-principal:hover {
     opacity: 0.9;
 }
 
-.cabecalho {
+/* Placar Superior */
+.placar {
     display: flex;
     justify-content: space-between;
-    font-size: 14px;
-    color: #abb2bf;
+    align-items: center;
+    background-color: #181a1e;
+    padding: 12px 15px;
+    border-radius: 14px;
     margin-bottom: 15px;
+}
+
+.jogador-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 110px;
+    padding: 6px;
+    border-radius: 10px;
+    border: 2px solid transparent;
+}
+
+.jogador-card.ativo {
+    border-color: #30d158;
+    background-color: rgba(48, 209, 88, 0.1);
+}
+
+.avatar-grande {
+    font-size: 32px;
+}
+
+.nome-placar {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 4px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100px;
+}
+
+.pontos-placar {
+    font-size: 20px;
+    font-weight: 800;
+    color: #ff9f0a;
+}
+
+.vs-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.badge-sala {
+    background-color: #343942;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #abb2bf;
+    margin-bottom: 4px;
+}
+
+.vs-texto {
+    font-weight: bold;
+    color: #636b78;
 }
 
 .seletor-jogos {
     display: flex;
     justify-content: center;
-    align-items: center;
     gap: 8px;
-    margin-bottom: 15px;
+    margin-bottom: 10px;
+}
+
+select {
+    background-color: #343942;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 #btn-reiniciar {
     background-color: #ff9f0a;
+    color: #121417;
+    font-weight: bold;
+    cursor: pointer;
 }
 
+/* Jogo do Galo */
 .tabuleiro-galo {
     display: grid;
-    grid-template-columns: repeat(3, 90px);
+    grid-template-columns: repeat(3, 95px);
     gap: 8px;
     justify-content: center;
     margin-top: 15px;
 }
 
 .casa {
-    width: 90px;
-    height: 90px;
+    width: 95px;
+    height: 95px;
     background-color: #343942;
-    border-radius: 10px;
-    font-size: 42px;
+    border-radius: 12px;
+    font-size: 44px;
     font-weight: bold;
     display: flex;
     justify-content: center;
     align-items: center;
     cursor: pointer;
+    transition: background-color 0.15s;
 }
 
 .casa:hover {
     background-color: #454b57;
 }
 
+/* Quatro em Linha */
+.tabuleiro-quatro {
+    display: grid;
+    grid-template-columns: repeat(7, 44px);
+    gap: 6px;
+    background-color: #1c4e80;
+    padding: 10px;
+    border-radius: 12px;
+    justify-content: center;
+    margin: 15px auto 0;
+    width: fit-content;
+}
+
+.ficha-quatro {
+    width: 44px;
+    height: 44px;
+    background-color: #181a1e;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.ficha-quatro:hover {
+    transform: scale(1.08);
+}
+
+.ficha-quatro.j0 {
+    background-color: #ff453a;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.4);
+}
+
+.ficha-quatro.j1 {
+    background-color: #ffd60a;
+    box-shadow: inset 0 -3px 6px rgba(0,0,0,0.4);
+}
+
+/* Jogo da Forca */
+.vidas-forca {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.palavra-oculta {
+    font-size: 30px;
+    letter-spacing: 6px;
+    font-weight: bold;
+    margin: 15px 0;
+    color: #30d158;
+}
+
+.teclado-forca {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin-top: 10px;
+}
+
+.tecla-letra {
+    width: 34px;
+    height: 38px;
+    padding: 0;
+    background-color: #343942;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tecla-letra:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* Pedra Papel Tesoura */
 .botoes-ppt {
     display: flex;
     justify-content: space-around;
-    margin-top: 20px;
+    margin-top: 15px;
 }
 
 .btn-ppt {
     background-color: #343942;
+    color: white;
     padding: 15px;
+    cursor: pointer;
 }

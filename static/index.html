@@ -2,35 +2,60 @@
 <html lang="pt">
 <head>
     <meta charset="UTF-8">
-    <title>Central de Jogos Online</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Jogos Multiplayer</title>
     <link rel="stylesheet" href="/static/style.css">
     <script src="/static/app.js" defer></script>
 </head>
 <body>
 
     <div id="ecra-entrada" class="cartao">
-        <h1>Jogos Multiplayer</h1>
-        <p>Escreve um código para criar ou entrar numa sala com um amigo:</p>
-        <input type="text" id="codigo-sala" placeholder="Ex: SALA1" maxlength="10">
-        <button id="btn-entrar">Entrar na Sala</button>
+        <h1>🎮 Arena Multiplayer</h1>
+        
+        <label class="label-pequena">Escolhe o teu Avatar:</label>
+        <div class="seletor-avatar" id="lista-avatares">
+            <span class="avatar-opcao selecionado" data-avatar="🦊">🦊</span>
+            <span class="avatar-opcao" data-avatar="🤖">🤖</span>
+            <span class="avatar-opcao" data-avatar="👽">👽</span>
+            <span class="avatar-opcao" data-avatar="🐉">🐉</span>
+            <span class="avatar-opcao" data-avatar="🐼">🐼</span>
+            <span class="avatar-opcao" data-avatar="⚡">⚡</span>
+        </div>
+
+        <input type="text" id="nome-jogador" placeholder="O teu nome" maxlength="12">
+        <input type="text" id="codigo-sala" placeholder="Código da Sala (ex: SALA1)" maxlength="10">
+        <button id="btn-entrar" class="btn-principal">Entrar na Sala</button>
     </div>
 
-    <div id="ecra-jogo" class="cartao escondido">
-        <div class="cabecalho">
-            <span id="info-sala">Sala: ---</span>
-            <span id="info-jogador">Tu és: ---</span>
+    <div id="ecra-jogo" class="cartao cartao-largo escondido">
+        <div class="placar">
+            <div class="jogador-card" id="card-j0">
+                <span class="avatar-grande" id="av-j0">🦊</span>
+                <span class="nome-placar" id="nome-j0">Jogador 1</span>
+                <span class="pontos-placar" id="pts-j0">0</span>
+            </div>
+            <div class="vs-info">
+                <span class="badge-sala" id="info-sala">SALA1</span>
+                <span class="vs-texto">VS</span>
+            </div>
+            <div class="jogador-card" id="card-j1">
+                <span class="avatar-grande" id="av-j1">❓</span>
+                <span class="nome-placar" id="nome-j1">À espera...</span>
+                <span class="pontos-placar" id="pts-j1">0</span>
+            </div>
         </div>
 
         <div class="seletor-jogos">
-            <label for="escolher-jogo">Jogo:</label>
             <select id="escolher-jogo">
-                <option value="galo">Jogo do Galo</option>
-                <option value="ppt">Pedra, Papel ou Tesoura</option>
+                <option value="galo">❌ Jogo do Galo</option>
+                <option value="quatro">🔴 Quatro em Linha</option>
+                <option value="forca">🔤 Jogo da Forca</option>
+                <option value="ppt">✂️ Pedra, Papel ou Tesoura</option>
             </select>
-            <button id="btn-reiniciar">Reiniciar</button>
+            <button id="btn-reiniciar">🔄 Nova Ronda</button>
         </div>
 
-        <h3 id="status-jogo">A aguardar o segundo jogador...</h3>
+        <h3 id="status-jogo">A aguardar o 2º jogador...</h3>
 
         <div id="area-galo" class="tabuleiro-galo">
             <div class="casa" data-pos="0"></div>
@@ -42,6 +67,23 @@
             <div class="casa" data-pos="6"></div>
             <div class="casa" data-pos="7"></div>
             <div class="casa" data-pos="8"></div>
+        </div>
+
+        <div id="area-quatro" class="area-quatro escondido">
+            <div class="tabuleiro-quatro" id="grelha-quatro"></div>
+        </div>
+
+        <div id="area-forca" class="area-forca escondido">
+            <div id="forca-definir" class="escondido">
+                <p>Escreve uma palavra secreta para o teu amigo adivinhar:</p>
+                <input type="text" id="input-palavra-forca" placeholder="Ex: COMPUTADOR" maxlength="18">
+                <button id="btn-enviar-palavra" class="btn-principal">Enviar Palavra</button>
+            </div>
+            <div id="forca-adivinhar" class="escondido">
+                <div class="vidas-forca">Vidas restantes: <strong id="vidas-forca">6</strong> ❤️</div>
+                <div class="palavra-oculta" id="display-palavra">_ _ _ _</div>
+                <div class="teclado-forca" id="teclado-forca"></div>
+            </div>
         </div>
 
         <div id="area-ppt" class="area-ppt escondido">
