@@ -389,6 +389,7 @@ input, select, button {
     width: 28px;
 }
 
+/* Tema da forca */
 .tema-forca {
     display: inline-block;
     background-color: #343942;
@@ -397,4 +398,161 @@ input, select, button {
     border-radius: 8px;
     font-size: 14px;
     margin-bottom: 10px;
+}
+
+/* Placar com 2 a 4 jogadores */
+.placar {
+    flex-direction: column;
+    gap: 8px;
+}
+
+.placar-jogadores {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    gap: 6px;
+}
+
+/* Dominó */
+.area-domino {
+    margin-top: 5px;
+}
+
+.domino-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: #abb2bf;
+    margin-bottom: 8px;
+}
+
+.chip-domino {
+    background-color: #343942;
+    color: white;
+    padding: 3px 9px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+}
+
+.chip-domino.ativo {
+    border-color: #30d158;
+}
+
+.domino-extremos {
+    font-weight: bold;
+    color: #ff9f0a;
+    margin-bottom: 8px;
+}
+
+.domino-tabuleiro,
+.domino-mao {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.domino-tabuleiro {
+    background-color: #1d5c3a;
+    border-radius: 12px;
+    padding: 10px;
+    min-height: 40px;
+}
+
+.domino-aviso {
+    min-height: 20px;
+    margin: 10px 0 4px;
+    font-size: 14px;
+    color: #abb2bf;
+}
+
+.domino-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-domino {
+    background-color: #30d158;
+    color: #121417;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.domino-mao {
+    margin-top: 12px;
+    gap: 8px;
+}
+
+.peca {
+    --lado: 28px;
+    display: flex;
+    flex-shrink: 0;
+    background-color: #f3efe3;
+    border: 1px solid #8a8577;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.peca.dupla {
+    flex-direction: column;
+}
+
+.metade {
+    width: var(--lado);
+    height: var(--lado);
+    box-sizing: border-box;
+    padding: 3px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.metade + .metade {
+    border-left: 2px solid #555;
+}
+
+.peca.dupla .metade + .metade {
+    border-left: none;
+    border-top: 2px solid #555;
+}
+
+.slot {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.slot.pip::after {
+    content: "";
+    width: 70%;
+    height: 70%;
+    max-width: 8px;
+    max-height: 8px;
+    border-radius: 50%;
+    background-color: #1b1d22;
+}
+
+.domino-mao .peca {
+    --lado: 34px;
+}
+
+.peca.jogavel {
+    outline: 3px solid #30d158;
+    cursor: pointer;
+}
+
+.peca.bloqueada {
+    opacity: 0.4;
+}
+
+.peca.selecionada {
+    outline-color: #ff9f0a;
+    transform: translateY(-4px);
 }

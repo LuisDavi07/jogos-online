@@ -33,6 +33,22 @@ document.addEventListener("DOMContentLoaded", () => {
     const botoesPpt = document.querySelectorAll(".btn-ppt");
     const detalhesPpt = document.querySelector("#detalhes-ppt");
 
+    const placarJogadores = document.querySelector("#placar-jogadores");
+
+    const areaDomino = document.querySelector("#area-domino");
+    const dominoInfo = document.querySelector("#domino-info");
+    const dominoExtremos = document.querySelector("#domino-extremos");
+    const dominoTabuleiro = document.querySelector("#domino-tabuleiro");
+    const dominoAviso = document.querySelector("#domino-aviso");
+    const dominoMao = document.querySelector("#domino-mao");
+    const dominoEscolha = document.querySelector("#domino-escolha");
+    const btnComecarDomino = document.querySelector("#btn-comecar-domino");
+    const btnComprarDomino = document.querySelector("#btn-comprar-domino");
+    const btnPassarDomino = document.querySelector("#btn-passar-domino");
+    const btnDominoEsq = document.querySelector("#btn-domino-esq");
+    const btnDominoDir = document.querySelector("#btn-domino-dir");
+    let indiceSelecionado = null;
+
     let avatarSelecionado = "🦊";
     let socket = null;
     let meuId = null;
@@ -131,21 +147,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function atualizarInterface(dados) {
         selectJogo.value = dados.jogo;
-        const j0 = dados.perfis.at(0);
-        const j1 = dados.perfis.at(1);
-
-        document.querySelector("#av-j0").innerText = j0 ? j0.avatar : "❓";
-        document.querySelector("#nome-j0").innerText = j0 ? j0.nome : "À espera...";
-        document.querySelector("#pts-j0").innerText = j0 ? j0.pontos : "0";
-
-        document.querySelector("#av-j1").innerText = j1 ? j1.avatar : "❓";
-        document.querySelector("#nome-j1").innerText = j1 ? j1.nome : "À espera...";
-        document.querySelector("#pts-j1").innerText = j1 ? j1.pontos : "0";
+        renderizarPlacar(dados);
 
         areaGalo.classList.add("escondido");
         areaQuatro.classList.add("escondido");
         areaForca.classList.add("escondido");
         areaPpt.classList.add("escondido");
+        areaDomino.classList.add("escondido");
 
         if (dados.jogo === "galo") {
             areaGalo.classList.remove("escondido");
@@ -159,12 +167,54 @@ document.addEventListener("DOMContentLoaded", () => {
         } else if (dados.jogo === "ppt") {
             areaPpt.classList.remove("escondido");
             renderizarPpt(dados);
+        } else if (dados.jogo === "domino") {
+            areaDomino.classList.remove("escondido");
+            renderizarDomino(dados);
+        }
+
+        // Nos jogos de 2 jogadores, quem entra em 3.º ou 4.º lugar apenas assiste
+        if (dados.jogo !== "domino" && meuId >= 2) {
+            statusJogo.innerText += " 👀 (a assistir)";
         }
     }
 
     function destacarTurno(turnoId) {
-        document.querySelector("#card-j0").classList.toggle("ativo", turnoId === 0);
-        document.querySelector("#card-j1").classList.toggle("ativo", turnoId === 1);
+        document.querySelectorAll(".jogador-card").forEach((card, i) => {
+            card.classList.toggle("ativo", i === turnoId);
+        });
+    }
+
+    function renderizarPlacar(dados) {
+        const perfis = dados.perfis;
+        const lugares = Math.max(2, perfis.length);
+        placarJogadores.innerHTML = "";
+
+        for (let i = 0; i < lugares; i++) {
+            const pf = perfis[i];
+            if (lugares === 2 && i === 1) {
+                const vs = document.createElement("span");
+                vs.className = "vs-texto";
+                vs.innerText = "VS";
+                placarJogadores.appendChild(vs);
+            }
+            const card = document.createElement("div");
+            card.className = "jogador-card";
+
+            const av = document.createElement("span");
+            av.className = "avatar-grande";
+            av.innerText = pf ? pf.avatar : "❓";
+
+            const nome = document.createElement("span");
+            nome.className = "nome-placar";
+            nome.innerText = pf ? pf.nome + (i === dados.jogador_id ? " (tu)" : "") : "À espera...";
+
+            const pts = document.createElement("span");
+            pts.className = "pontos-placar";
+            pts.innerText = pf ? pf.pontos : "0";
+
+            card.append(av, nome, pts);
+            placarJogadores.appendChild(card);
+        }
     }
 
     function renderizarGalo(dados) {
@@ -285,9 +335,167 @@ document.addEventListener("DOMContentLoaded", () => {
             detalhesPpt.innerText = adv ? `${p.at(1 - meuId).nome} já escolheu!` : ""
         }
     }
+
+    // ---------- Dominó ----------
+    const PIPS = {
+        0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8],
+        4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8]
+    };
+
+    function criarMetade(n) {
+        const m = document.createElement("div");
+        m.className = "metade";
+        for (let i = 0; i < 9; i++) {
+            const s = document.createElement("span");
+            s.className = PIPS[n].includes(i) ? "slot pip" : "slot";
+            m.appendChild(s);
+        }
+        return m;
+    }
+
+    function criarPeca(a, b) {
+        const el = document.createElement("div");
+        el.className = "peca" + (a === b ? " dupla" : "");
+        el.appendChild(criarMetade(a));
+        el.appendChild(criarMetade(b));
+        return el;
+    }
+
+    function pecaJogavel(pc, esq, dir) {
+        return pc[0] === esq || pc[1] === esq || pc[0] === dir || pc[1] === dir;
+    }
+
+    function limparDomino() {
+        dominoInfo.innerHTML = "";
+        dominoExtremos.innerText = "";
+        dominoTabuleiro.innerHTML = "";
+        dominoAviso.innerText = "";
+        dominoMao.innerHTML = "";
+        dominoEscolha.classList.add("escondido");
+        [btnComecarDomino, btnComprarDomino, btnPassarDomino].forEach(b => b.classList.add("escondido"));
+        indiceSelecionado = null;
+    }
+
+    function enviarJogadaDomino(indice, lado) {
+        socket.send(JSON.stringify({ acao: "jogar_domino", indice: indice, lado: lado }));
+        tocarSom(380, 0.06);
+        indiceSelecionado = null;
+        dominoEscolha.classList.add("escondido");
+    }
+
+    function escolherPecaDomino(indice, pc, esq, dir, el) {
+        const lados = [];
+        if (pc[0] === esq || pc[1] === esq) lados.push("esq");
+        if ((pc[0] === dir || pc[1] === dir) && !(esq === dir && lados.length)) lados.push("dir");
+
+        if (lados.length === 1) {
+            enviarJogadaDomino(indice, lados[0]);
+            return;
+        }
+        indiceSelecionado = indice;
+        dominoMao.querySelectorAll(".peca").forEach(x => x.classList.remove("selecionada"));
+        el.classList.add("selecionada");
+        btnDominoEsq.innerText = `⬅️ Esquerda (${esq})`;
+        btnDominoDir.innerText = `Direita (${dir}) ➡️`;
+        dominoEscolha.classList.remove("escondido");
+    }
+
+    function renderizarDomino(dados) {
+        const st = dados.estado;
+        const p = dados.perfis;
+        limparDomino();
+
+        if (p.length < 2) {
+            statusJogo.innerText = "A aguardar jogadores (2 a 4)...";
+            destacarTurno(-1);
+            return;
+        }
+
+        if (st.fase === "espera") {
+            destacarTurno(-1);
+            statusJogo.innerText = `${p.length} jogadores na sala. Podem começar!`;
+            btnComecarDomino.classList.remove("escondido");
+            return;
+        }
+
+        const emJogo = st.vencedor === null;
+
+        // Quantas peças cada jogador tem na mão
+        const rotulo = document.createElement("span");
+        rotulo.innerText = "Peças na mão:";
+        dominoInfo.appendChild(rotulo);
+        st.contagens.forEach((n, i) => {
+            const chip = document.createElement("span");
+            chip.className = "chip-domino" + (emJogo && i === st.turno ? " ativo" : "");
+            chip.innerText = `${p[i].avatar} ${n}`;
+            dominoInfo.appendChild(chip);
+        });
+        const monte = document.createElement("span");
+        monte.innerText = `· Monte: ${st.stock}`;
+        dominoInfo.appendChild(monte);
+
+        // Mesa
+        st.tabuleiro.forEach(pc => dominoTabuleiro.appendChild(criarPeca(pc[0], pc[1])));
+        const esq = st.tabuleiro[0][0];
+        const dir = st.tabuleiro[st.tabuleiro.length - 1][1];
+        dominoExtremos.innerText = `◀ ${esq}   |   ${dir} ▶`;
+        dominoAviso.innerText = st.aviso || "";
+
+        // Mão
+        const minhaVez = emJogo && st.turno === meuId;
+        const mao = st.minha_mao;
+        const temJogavel = mao.some(pc => pecaJogavel(pc, esq, dir));
+        mao.forEach((pc, i) => {
+            const el = criarPeca(pc[0], pc[1]);
+            if (minhaVez) {
+                if (pecaJogavel(pc, esq, dir)) {
+                    el.classList.add("jogavel");
+                    el.addEventListener("click", () => escolherPecaDomino(i, pc, esq, dir, el));
+                } else {
+                    el.classList.add("bloqueada");
+                }
+            }
+            dominoMao.appendChild(el);
+        });
+
+        if (minhaVez && !temJogavel) {
+            if (st.stock > 0) {
+                btnComprarDomino.innerText = `📥 Comprar peça (${st.stock} no monte)`;
+                btnComprarDomino.classList.remove("escondido");
+            } else {
+                btnPassarDomino.classList.remove("escondido");
+            }
+        }
+
+        // Estado
+        if (!emJogo) {
+            destacarTurno(-1);
+            statusJogo.innerText = st.vencedor === "Empate" ? "Empate!" : `🏆 ${p[st.vencedor].nome} venceu a ronda!`;
+        } else {
+            destacarTurno(st.turno);
+            if (minhaVez) {
+                statusJogo.innerText = temJogavel ? "É a tua vez! Escolhe uma peça" : "Sem jogada possível!";
+            } else {
+                statusJogo.innerText = `Vez de ${p[st.turno].nome}...`;
+            }
+        }
+    }
+
     selectJogo.addEventListener("change", () => socket.send(JSON.stringify({ acao: "mudar_jogo", jogo: selectJogo.value })));
     btnReiniciar.addEventListener("click", () => socket.send(JSON.stringify({ acao: "reiniciar" })));
     btnSair.addEventListener("click", sairDaSala);
+    btnComecarDomino.addEventListener("click", () => socket.send(JSON.stringify({ acao: "comecar_domino" })));
+    btnComprarDomino.addEventListener("click", () => {
+        socket.send(JSON.stringify({ acao: "comprar_domino" }));
+        tocarSom(300, 0.06);
+    });
+    btnPassarDomino.addEventListener("click", () => socket.send(JSON.stringify({ acao: "passar_domino" })));
+    btnDominoEsq.addEventListener("click", () => {
+        if (indiceSelecionado !== null) enviarJogadaDomino(indiceSelecionado, "esq");
+    });
+    btnDominoDir.addEventListener("click", () => {
+        if (indiceSelecionado !== null) enviarJogadaDomino(indiceSelecionado, "dir");
+    });
     casasGalo.forEach(casa => {
         casa.addEventListener("click", () => {
             socket.send(JSON.stringify({ acao: "jogar_galo", posicao: parseInt(casa.dataset.pos) }));

@@ -29,20 +29,8 @@
 
     <div id="ecra-jogo" class="cartao cartao-largo escondido">
         <div class="placar">
-            <div class="jogador-card" id="card-j0">
-                <span class="avatar-grande" id="av-j0">🦊</span>
-                <span class="nome-placar" id="nome-j0">Jogador 1</span>
-                <span class="pontos-placar" id="pts-j0">0</span>
-            </div>
-            <div class="vs-info">
-                <span class="badge-sala" id="info-sala">SALA1</span>
-                <span class="vs-texto">VS</span>
-            </div>
-            <div class="jogador-card" id="card-j1">
-                <span class="avatar-grande" id="av-j1">❓</span>
-                <span class="nome-placar" id="nome-j1">À espera...</span>
-                <span class="pontos-placar" id="pts-j1">0</span>
-            </div>
+            <span class="badge-sala" id="info-sala">SALA1</span>
+            <div class="placar-jogadores" id="placar-jogadores"></div>
         </div>
 
         <div class="seletor-jogos">
@@ -51,6 +39,7 @@
                 <option value="quatro">🔴 Quatro em Linha</option>
                 <option value="forca">🔤 Jogo da Forca</option>
                 <option value="ppt">✂️ Pedra, Papel ou Tesoura</option>
+                <option value="domino">🎲 Dominó (2 a 4)</option>
             </select>
             <button id="btn-reiniciar">🔄 Nova Ronda</button>
             <button id="btn-sair">🚪 Sair</button>
@@ -96,6 +85,23 @@
                 <button class="btn-ppt" data-escolha="tesoura">✂️ Tesoura</button>
             </div>
             <p id="detalhes-ppt"></p>
+        </div>
+
+        <div id="area-domino" class="area-domino escondido">
+            <div class="domino-info" id="domino-info"></div>
+            <div class="domino-extremos" id="domino-extremos"></div>
+            <div class="domino-tabuleiro" id="domino-tabuleiro"></div>
+            <div class="domino-aviso" id="domino-aviso"></div>
+            <div class="domino-acoes">
+                <button id="btn-comecar-domino" class="btn-domino escondido">▶️ Começar jogo</button>
+                <button id="btn-comprar-domino" class="btn-domino escondido">📥 Comprar peça</button>
+                <button id="btn-passar-domino" class="btn-domino escondido">⏭️ Passar</button>
+            </div>
+            <div class="domino-acoes escondido" id="domino-escolha">
+                <button id="btn-domino-esq" class="btn-domino">⬅️ Esquerda</button>
+                <button id="btn-domino-dir" class="btn-domino">Direita ➡️</button>
+            </div>
+            <div class="domino-mao" id="domino-mao"></div>
         </div>
     </div>
 
