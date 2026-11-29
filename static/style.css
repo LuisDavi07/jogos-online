@@ -295,3 +295,70 @@ select {
     padding: 15px;
     cursor: pointer;
 }
+
+/* ===== Ajustes para telemóvel ===== */
+
+/* 16px evita que o iOS faça zoom ao tocar nos campos de texto */
+input, select, button {
+    font-size: 16px;
+}
+
+/* Tabuleiros adaptáveis à largura do ecrã */
+.tabuleiro-galo {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 330px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.casa {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.tabuleiro-quatro {
+    grid-template-columns: repeat(7, 1fr);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+.ficha-quatro {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+
+.jogador-card {
+    flex: 1;
+    max-width: 110px;
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+        align-items: flex-start;
+    }
+
+    .cartao,
+    .cartao-largo {
+        max-width: 100%;
+        padding: 18px 14px;
+    }
+
+    .avatar-opcao {
+        font-size: 32px;
+    }
+
+    .btn-ppt {
+        font-size: 17px;
+        padding: 16px 12px;
+    }
+
+    .tecla-letra {
+        width: 40px;
+        height: 44px;
+    }
+}
