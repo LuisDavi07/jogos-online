@@ -163,6 +163,7 @@ input {
 
 .seletor-jogos {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 8px;
     margin-bottom: 10px;
@@ -361,4 +362,39 @@ input, select, button {
         width: 40px;
         height: 44px;
     }
+}
+
+/* Botão de sair da sala */
+#btn-sair {
+    background-color: #ff453a;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Palavra da forca com espaço visível entre palavras */
+.palavra-oculta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    letter-spacing: 0;
+}
+
+.letra-palavra {
+    min-width: 22px;
+}
+
+.espaco-palavra {
+    width: 28px;
+}
+
+.tema-forca {
+    display: inline-block;
+    background-color: #343942;
+    color: #abb2bf;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 10px;
 }

@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const infoSala = document.querySelector("#info-sala");
     const selectJogo = document.querySelector("#escolher-jogo");
     const btnReiniciar = document.querySelector("#btn-reiniciar");
+    const btnSair = document.querySelector("#btn-sair");
     const statusJogo = document.querySelector("#status-jogo");
 
     const areaGalo = document.querySelector("#area-galo");
@@ -20,6 +21,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const areaForca = document.querySelector("#area-forca");
     const forcaDefinir = document.querySelector("#forca-definir");
     const inputPalavraForca = document.querySelector("#input-palavra-forca");
+    const inputTemaForca = document.querySelector("#input-tema-forca");
+    const temaForca = document.querySelector("#tema-forca");
     const btnEnviarPalavra = document.querySelector("#btn-enviar-palavra");
     const forcaAdivinhar = document.querySelector("#forca-adivinhar");
     const vidasForca = document.querySelector("#vidas-forca");
@@ -76,7 +79,9 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!codigo) return;
 
         const protocolo = window.location.protocol === "https:" ? "wss:" : "ws:";
-        socket = new WebSocket(`${protocolo}//${window.location.host}/ws/${codigo}`);
+        const sock = new WebSocket(`${protocolo}//${window.location.host}/ws/${codigo}`);
+        socket = sock;
+        let erroRecebido = false;
 
         socket.onopen = () => {
             socket.send(JSON.stringify({ nome: nome, avatar: avatarSelecionado }));
@@ -89,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
         socket.onmessage = (evento) => {
             const dados = JSON.parse(evento.data);
             if (dados.tipo === "erro") {
+                erroRecebido = true;
                 alert(dados.mensagem);
                 window.location.reload();
                 return;
@@ -98,7 +104,30 @@ document.addEventListener("DOMContentLoaded", () => {
                 atualizarInterface(dados);
             }
         };
+
+        socket.onclose = () => {
+            // Ignora se saíste de propósito, se já entraste noutra ligação ou se foi um erro tratado
+            if (socket !== sock || erroRecebido) return;
+            socket = null;
+            alert("Perdeste a ligação ao servidor.");
+            voltarAoInicio();
+        };
     });
+
+    function voltarAoInicio() {
+        meuId = null;
+        destacarTurno(-1);
+        ecraJogo.classList.add("escondido");
+        ecraEntrada.classList.remove("escondido");
+    }
+
+    function sairDaSala() {
+        const s = socket;
+        socket = null;
+        if (s) s.close();
+        voltarAoInicio();
+        tocarSom(300, 0.1);
+    }
 
     function atualizarInterface(dados) {
         selectJogo.value = dados.jogo;
@@ -210,7 +239,15 @@ document.addEventListener("DOMContentLoaded", () => {
             const adivinhador = 1 - st.desafiador;
             forcaAdivinhar.classList.remove("escondido");
             vidasForca.innerText = st.vidas;
-            displayPalavra.innerText = st.palavra_oculta.split("").join(" ");
+            temaForca.innerText = st.tema ? `Tema: ${st.tema}` : "";
+            temaForca.classList.toggle("escondido", !st.tema);
+            displayPalavra.innerHTML = "";
+            st.palavra_oculta.split("").forEach(c => {
+                const el = document.createElement("span");
+                el.className = c === " " ? "espaco-palavra" : "letra-palavra";
+                el.textContent = c === " " ? "" : c;
+                displayPalavra.appendChild(el);
+            });
 
             document.querySelectorAll(".tecla-letra").forEach(btn => {
                 btn.disabled = st.letras_usadas.includes(btn.dataset.letra) || meuId === st.desafiador || st.vencedor !== null;
@@ -250,6 +287,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     selectJogo.addEventListener("change", () => socket.send(JSON.stringify({ acao: "mudar_jogo", jogo: selectJogo.value })));
     btnReiniciar.addEventListener("click", () => socket.send(JSON.stringify({ acao: "reiniciar" })));
+    btnSair.addEventListener("click", sairDaSala);
     casasGalo.forEach(casa => {
         casa.addEventListener("click", () => {
             socket.send(JSON.stringify({ acao: "jogar_galo", posicao: parseInt(casa.dataset.pos) }));
@@ -259,8 +297,9 @@ document.addEventListener("DOMContentLoaded", () => {
     btnEnviarPalavra.addEventListener("click", () => {
         const palavra = inputPalavraForca.value.trim();
         if (palavra.length >= 2) {
-            socket.send(JSON.stringify({ acao: "definir_forca", palavra: palavra }));
+            socket.send(JSON.stringify({ acao: "definir_forca", palavra: palavra, tema: inputTemaForca.value.trim() }));
             inputPalavraForca.value = "";
+            inputTemaForca.value = "";
         }
     });
     botoesPpt.forEach(botao => {

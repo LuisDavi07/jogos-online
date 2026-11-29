@@ -39,6 +39,7 @@ class GestorSala:
                 "fase": "definir",
                 "desafiador": 0,
                 "palavra": "",
+                "tema": "",
                 "letras_usadas": [],
                 "vidas": 6,
                 "vencedor": None
@@ -175,6 +176,7 @@ async def websocket_endpoint(websocket: WebSocket, codigo_sala: str):
                 palavra = dados["palavra"].strip().upper()
                 if len(sala.jogadores) == 2 and jogador_id == sala.estado["desafiador"] and len(palavra) >= 2:
                     sala.estado["palavra"] = palavra
+                    sala.estado["tema"] = str(dados.get("tema", "")).strip()[:30]
                     sala.estado["fase"] = "adivinhar"
 
             elif dados["acao"] == "letra_forca" and sala.jogo_atual == "forca":

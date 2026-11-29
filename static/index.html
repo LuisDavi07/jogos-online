@@ -53,6 +53,7 @@
                 <option value="ppt">✂️ Pedra, Papel ou Tesoura</option>
             </select>
             <button id="btn-reiniciar">🔄 Nova Ronda</button>
+            <button id="btn-sair">🚪 Sair</button>
         </div>
 
         <h3 id="status-jogo">A aguardar o 2º jogador...</h3>
@@ -77,9 +78,11 @@
             <div id="forca-definir" class="escondido">
                 <p>Escreve uma palavra secreta para o teu amigo adivinhar:</p>
                 <input type="text" id="input-palavra-forca" placeholder="Ex: COMPUTADOR" maxlength="18">
+                <input type="text" id="input-tema-forca" placeholder="Tema (opcional). Ex: Tecnologia" maxlength="30">
                 <button id="btn-enviar-palavra" class="btn-principal">Enviar Palavra</button>
             </div>
             <div id="forca-adivinhar" class="escondido">
+                <div class="tema-forca escondido" id="tema-forca"></div>
                 <div class="vidas-forca">Vidas restantes: <strong id="vidas-forca">6</strong> ❤️</div>
                 <div class="palavra-oculta" id="display-palavra">_ _ _ _</div>
                 <div class="teclado-forca" id="teclado-forca"></div>
